@@ -9,13 +9,13 @@ public class LatihanIndustri_Kelas {
     // DECLARATION UMUM
     static Scanner input = new Scanner(System.in);
     
-    // ARRAY 1D
-    static String namaPelajar[] = new String[8];
-    static int jumlahMarkah[] = new int[namaPelajar.length]; 
+    // ISYTIHAR ARRAY 1D
+    static String namaPelajar[];
+    static int jumlahMarkah[];
     static String kategori[] = {"Disiplin","Kemahiran","Sikap"};
     
-    // ARRAY 2D
-    static int markahPrestasi[][] = new int[namaPelajar.length][kategori.length];
+    // ISYTIHAR ARRAY 2D
+    static int markahPrestasi[][];
     public static void main(String[] args) {
         int kodMenu;
         do{
@@ -61,12 +61,23 @@ public class LatihanIndustri_Kelas {
         System.out.println("4. Keluar sistem");
     }
     public static void InputData(){
+        
+        //Tetapkan array pada method InputData(), untuk elak if else pada switch...case tak jadi
+        
+        // TETAPKAN ARRAY 1D
+        namaPelajar = new String[4];
+        jumlahMarkah = new int[namaPelajar.length];
+        
+        // TETAPKAN ARRAY 2D
+        markahPrestasi = new int[namaPelajar.length][jumlahMarkah.length];
+        
         for(int r=0;r<namaPelajar.length;r++){
             System.out.print("Masukkan nama pelajar: ");
             namaPelajar[r] = input.nextLine();
             for(int c=0;c<kategori.length;c++){
                 System.out.print("Masukkan markah "+kategori[c]+": "); //Prompt
                 markahPrestasi[r][c] = input.nextInt();
+                                       input.nextLine(); //Alter bug skip
                 jumlahMarkah[r] += markahPrestasi[r][c];
             }
             System.out.println("--------------------------------");
@@ -109,7 +120,7 @@ public class LatihanIndustri_Kelas {
             System.out.printf("%-15s",kategori[i]);
         }
         System.out.printf("%-15s","Jumlah");
-        System.out.println("\n"); //Selang
+        System.out.println(""); //Selang
         
         //CONTENT
         
@@ -119,8 +130,8 @@ public class LatihanIndustri_Kelas {
                 System.out.printf("%-15s",markahPrestasi[r][c]);
             }
             System.out.printf("%-15s",jumlahMarkah[r]);
+            System.out.println(""); //Selang
         }
-        System.out.println("\n"); //Selang
         
     }
     public static String CariPelajarTerbaik(int markah[][], int kategoriArray){
@@ -154,9 +165,9 @@ public class LatihanIndustri_Kelas {
         return namaPenerima;
     }
     public static void PelajarTerbaik(){
-        System.out.printf("%-25s%2s%10s","Pelajar Terbaik Keseluruhan",":",CariPelajarTerbaikSemua());
-        System.out.printf("%-25s%2s%10s","Disiplin Terbaik",":",CariPelajarTerbaik(markahPrestasi,0));
-        System.out.printf("%-25s%2s%10s","Kemahiran Terbaik",":",CariPelajarTerbaik(markahPrestasi,1));
-        System.out.printf("%-25s%2s%10s","Sikap Terbaik",":",CariPelajarTerbaik(markahPrestasi,2));
+        System.out.printf("%-25s%2s%10s","Pelajar Terbaik Keseluruhan",":",CariPelajarTerbaikSemua()+"\n");
+        System.out.printf("%-25s%2s%10s","Disiplin Terbaik",":",CariPelajarTerbaik(markahPrestasi,0)+"\n");
+        System.out.printf("%-25s%2s%10s","Kemahiran Terbaik",":",CariPelajarTerbaik(markahPrestasi,1)+"\n");
+        System.out.printf("%-25s%2s%10s","Sikap Terbaik",":",CariPelajarTerbaik(markahPrestasi,2)+"\n");
     }
 }
